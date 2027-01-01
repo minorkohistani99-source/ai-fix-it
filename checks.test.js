@@ -1,0 +1,8 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const inspect = require('./checks')
+test('Python combined fix', () => assert.equal(inspect('  if score = 10', 'Python').code, '  if score == 10:'))
+test('JS assignment', () => assert.equal(inspect('if (x = 1) {','JavaScript').code,'if (x === 1) {'))
+test('JS strict equality', () => assert.deepEqual(inspect('if (x === 1) {','JavaScript').notes, []))
+test('Python inline block', () => assert.deepEqual(inspect('if x: print(x)','Python').notes, []))
+test('error message', () => assert.equal(inspect('IndexError: list index out of range','Python').notes.length,1))
